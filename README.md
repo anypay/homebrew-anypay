@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.anypayx.com"><img src="https://img.shields.io/badge/Anypay-Bitcoin%20%26%20Stablecoin%20Payments-00AB55?style=for-the-badge&labelColor=161C24" alt="Anypay" /></a>
-  <a href="https://github.com/anypay/anypay-go"><img src="https://img.shields.io/badge/anypay--go-v0.0.7-5BE584?style=for-the-badge&labelColor=161C24" alt="Version" /></a>
-  <a href="https://github.com/anypay/homebrew-anypay"><img src="https://img.shields.io/badge/Homebrew-Tap-00AB55?style=for-the-badge&labelColor=161C24&logo=homebrew" alt="Homebrew" /></a>
+  <a href="https://www.anypayx.com"><img src="https://img.shields.io/badge/Anypay-Bitcoin%20%26%20Stablecoin%20Payments-0077C0?style=for-the-badge&labelColor=161616" alt="Anypay" /></a>
+  <a href="https://github.com/anypay/anypay-go"><img src="https://img.shields.io/badge/anypay--go-v0.0.7-F5C867?style=for-the-badge&labelColor=161616" alt="Version" /></a>
+  <a href="https://github.com/anypay/homebrew-anypay"><img src="https://img.shields.io/badge/Homebrew-Tap-0077C0?style=for-the-badge&labelColor=161616&logo=homebrew" alt="Homebrew" /></a>
 </p>
 
 <p align="center">
@@ -173,6 +173,6 @@ This repository contains Homebrew formulae and documentation. No license file is
 ---
 
 <p align="center">
-  <a href="https://www.anypayx.com"><img src="https://raw.githubusercontent.com/anypay/anypayx.com/master/public/logo/logo_single.svg" alt="Anypay" width="56" /></a><br/>
+  <a href="https://www.anypayx.com"><img src="docs/assets/logo.svg" alt="Anypay" width="56" /></a><br/>
   <sub>Bitcoin & Stablecoin Payments For Business · <a href="https://www.anypayx.com">anypayx.com</a> · <a href="https://x.com/xanypay">@xanypay</a></sub>
 </p>
