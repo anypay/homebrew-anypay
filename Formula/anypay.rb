@@ -1,26 +1,14 @@
-# DRAFT — DO NOT MERGE onto main.
-#
-# This formula is intended to replace anypay-go 0.0.7 with the official
-# Go CLI from anypay/anypay-cli. It is not installable yet:
-#   - anypay/anypay-cli is a private repository
-#   - v0.1.0 has not been published (no GitHub Release assets)
-#   - a public Homebrew tap cannot fetch private release assets without
-#     a token, and this formula must not embed a token
-#
-# Leave Formula/anypay.rb on main pointing at anypay-go 0.0.7 until a
-# public v0.1.0 (or later) exists at a public URL.
-#
-# The sha256 values below are from a local, unpublished GoReleaser build
-# of anypay-cli@0c924d2 stamped as v0.1.0. Official release artifacts
-# will differ (ldflags bake in version, commit, and build date). Replace
-# these with checksums.txt from the published release before merging.
+# Official Anypay CLI (Go), installed from public GitHub release assets of
+# anypay/anypay-cli. SHA-256 values come from the release's checksums.txt.
+# To bump: update BUILD_VERSION and the four values below from the new
+# release's checksums.txt.
 
 BUILD_VERSION = "0.1.0".freeze
 
-DARWIN_ARM_SHA256 = "72768dde862a3545a1f7a15a4eee591455d71bd882022299c2466ff7296ca639".freeze
-DARWIN_AMD_SHA256 = "4d2ff60a7d3294fc24f50797c78dce6d7dbf83bc16a16b0b1def200e54866ea2".freeze
-LINUX_ARM_SHA256 = "86477551bd69a5202862ecc1541fee6a32a9219d3176f5c56696cb031df602dd".freeze
-LINUX_AMD_SHA256 = "36e6faac9531967a265438934669abf09be032120cca641209e8bc2f70a94b81".freeze
+DARWIN_ARM_SHA256 = "d8bc7c21636bbdda410e354356ad0564e8ba8ea569573c0616e41a96e797e8ae".freeze
+DARWIN_AMD_SHA256 = "bd9fe887da82c12ebdb1c7389965826976465e92ebef0bf97bec9a86c2caa2da".freeze
+LINUX_ARM_SHA256 = "559f2d56208641db87c63fc947195249459fddf83735e86a5d1c9fb7b9ad6fad".freeze
+LINUX_AMD_SHA256 = "e04c5812547c8e1ba1440fb044dddb169aee0672bdbe32eedb5e133e8df1a456".freeze
 
 class Anypay < Formula
   desc "Official CLI for Anypay - Bitcoin & Stablecoin Payments"
