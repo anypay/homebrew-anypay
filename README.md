@@ -30,11 +30,11 @@ Every formula lives in [`Formula/`](Formula/).
 
 | Install | Formula | What it is | Source | Version |
 |---|---|---|---|---|
-| `brew install anypay/anypay/anypay` | [`Formula/anypay.rb`](Formula/anypay.rb) | Anypay server (`anypay-go`), installed as `anypay` | [anypay/anypay-go](https://github.com/anypay/anypay-go) | 0.0.7 |
+| `brew install anypay/anypay/anypay` | [`Formula/anypay.rb`](Formula/anypay.rb) | Official Anypay CLI (Go), installed as `anypay` | [anypay/anypay-cli](https://github.com/anypay/anypay-cli) | 0.1.0 |
 | `brew install anypay/anypay/prices` | [`Formula/prices.rb`](Formula/prices.rb) | Prices server: real-time crypto prices (Rust) | [anypay/prices-rs](https://github.com/anypay/prices-rs) | 0.0.17 |
 | `brew install anypay/anypay/walletbot` | [`Formula/walletbot.rb`](Formula/walletbot.rb) | WalletBot: self-custody, headless payment bot | [anypay/walletbot](https://github.com/anypay/walletbot) | v1.10.0 |
 
-All three formulas install prebuilt **macOS** binaries (Apple Silicon and Intel) from GitHub Releases and check them against the SHA-256 values in the formula. They do not provide Linux binaries.
+The `anypay` formula installs prebuilt **macOS and Linux** binaries (Apple Silicon, Intel, amd64, and arm64) from `anypay-cli` GitHub Releases, checked against the SHA-256 values in the formula. `prices` and `walletbot` still install macOS-only binaries and do not provide Linux binaries.
 
 ## Install, upgrade, remove
 
@@ -80,7 +80,7 @@ brew install prices walletbot
    ```
 5. Push to `main`.
 
-The `anypay-cli` GoReleaser config is set up to publish into this tap's `Formula/` directory (it needs a `HOMEBREW_TAP_TOKEN` secret on `anypay/anypay-cli`).
+The `anypay` formula is maintained here by hand from the public `anypay-cli` release assets. To bump it, update `BUILD_VERSION` and the four sha256 values from that release's `checksums.txt`. The `anypay-cli` GoReleaser cask upload is disabled so it cannot push a conflicting `anypay` package into this tap.
 
 ## Anypay
 
@@ -88,10 +88,10 @@ Part of [Anypay](https://www.anypayx.com), Bitcoin & Stablecoin payments for bus
 
 | Project | Role |
 | --- | --- |
-| [anypay-go](https://github.com/anypay/anypay-go) | Go client / server (the `anypay` formula) |
+| [anypay-cli](https://github.com/anypay/anypay-cli) | Official Go CLI (the `anypay` formula) |
+| [anypay-go](https://github.com/anypay/anypay-go) | Older Go client / server (superseded by anypay-cli) |
 | [prices-rs](https://github.com/anypay/prices-rs) | Prices server (the `prices` formula) |
 | [walletbot](https://github.com/anypay/walletbot) | Self-custody headless wallet (the `walletbot` formula) |
-| [anypay-cli](https://github.com/anypay/anypay-cli) | The Anypay CLI |
 | [anypay](https://github.com/anypay/anypay) | Invoice & payments platform / API |
 
 This repository contains Homebrew formulas and documentation. No license file is present; the licenses of the distributed binaries are defined in their source repositories.
