@@ -30,11 +30,13 @@ Every formula lives in [`Formula/`](Formula/).
 
 | Install | Formula | What it is | Source | Version |
 |---|---|---|---|---|
-| `brew install anypay/anypay/anypay` | [`Formula/anypay.rb`](Formula/anypay.rb) | Anypay server (`anypay-go`), installed as `anypay` | [anypay/anypay-go](https://github.com/anypay/anypay-go) | 0.0.7 |
+| `brew install anypay/anypay/anypay` | [`Formula/anypay.rb`](Formula/anypay.rb) | Official Anypay CLI (Go), installed as `anypay` | [anypay/anypay-cli](https://github.com/anypay/anypay-cli) | 0.1.0 (not yet released) |
 | `brew install anypay/anypay/prices` | [`Formula/prices.rb`](Formula/prices.rb) | Prices server: real-time crypto prices (Rust) | [anypay/prices-rs](https://github.com/anypay/prices-rs) | 0.0.17 |
 | `brew install anypay/anypay/walletbot` | [`Formula/walletbot.rb`](Formula/walletbot.rb) | WalletBot: self-custody, headless payment bot | [anypay/walletbot](https://github.com/anypay/walletbot) | v1.10.0 |
 
-All three formulas install prebuilt **macOS** binaries (Apple Silicon and Intel) from GitHub Releases and check them against the SHA-256 values in the formula. They do not provide Linux binaries.
+> **Not mergeable yet.** The `anypay` formula in this branch points at `anypay/anypay-cli` v0.1.0, but that repository is private and the v0.1.0 GitHub release has not been published. `brew install anypay` from this branch will fail. Keep `main` on anypay-go 0.0.7 until a public release exists at a public URL. Do not put a token in the formula.
+
+The `anypay` formula is written to install prebuilt **macOS and Linux** binaries (Apple Silicon, Intel, amd64, and arm64) from `anypay-cli` GitHub Releases, checked against the SHA-256 values in the formula. `prices` and `walletbot` still install macOS-only binaries and do not provide Linux binaries.
 
 ## Install, upgrade, remove
 
@@ -80,7 +82,7 @@ brew install prices walletbot
    ```
 5. Push to `main`.
 
-The `anypay-cli` GoReleaser config is set up to publish into this tap's `Formula/` directory (it needs a `HOMEBREW_TAP_TOKEN` secret on `anypay/anypay-cli`).
+The `anypay-cli` GoReleaser config can upload a Homebrew *cask* into this tap when `HOMEBREW_TAP_TOKEN` is set. This tap currently ships *formulae* (not casks), so the `anypay` formula is maintained here by hand. After a public `anypay-cli` v0.1.0 (or later) release, replace the sha256 values in `Formula/anypay.rb` with the official `checksums.txt` before merging. Official artifacts will not match a local snapshot: ldflags bake in version, commit, and build date.
 
 ## Anypay
 
@@ -88,10 +90,10 @@ Part of [Anypay](https://www.anypayx.com), Bitcoin & Stablecoin payments for bus
 
 | Project | Role |
 | --- | --- |
-| [anypay-go](https://github.com/anypay/anypay-go) | Go client / server (the `anypay` formula) |
+| [anypay-cli](https://github.com/anypay/anypay-cli) | Official Go CLI (the `anypay` formula, once v0.1.0 is public) |
+| [anypay-go](https://github.com/anypay/anypay-go) | Older Go client / server (what `main` still installs as `anypay` 0.0.7) |
 | [prices-rs](https://github.com/anypay/prices-rs) | Prices server (the `prices` formula) |
 | [walletbot](https://github.com/anypay/walletbot) | Self-custody headless wallet (the `walletbot` formula) |
-| [anypay-cli](https://github.com/anypay/anypay-cli) | The Anypay CLI |
 | [anypay](https://github.com/anypay/anypay) | Invoice & payments platform / API |
 
 This repository contains Homebrew formulas and documentation. No license file is present; the licenses of the distributed binaries are defined in their source repositories.
